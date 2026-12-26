@@ -1,0 +1,10 @@
+name = "psu"
+version = "1.0.0"
+defaultTargets = ["AppendixD"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "AppendixD"
+roots = ["Mask", "Many", "Honest", "Sender", "Receiver", "Bound", "Joint", "AppendixD", "Sanity"]

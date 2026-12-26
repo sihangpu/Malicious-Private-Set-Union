@@ -30,4 +30,18 @@ cargo tr-sh
 ```
 directly.
 
-If needed, you can check `/.cargo/config.toml` to adjust compiler flags for better optimization. 
+If needed, you can check `/.cargo/config.toml` to adjust compiler flags for better optimization.
+
+## Verify the Appendix D proof with Lean 4
+
+The [Lean project](lean/README.md) formalizes how the revised one-sided protocol uses standard PSU to realize enhanced PSU under the activation and output conventions of Appendix D. It runs independently of the Rust benchmarks.
+
+With [Lean and Lake](https://lean-lang.org/install/) installed, run the following from the repository root.
+
+```sh
+cd lean
+lake build
+lake env lean -DwarningAsError=true Audit.lean
+```
+
+See the [verification guide](lean/README.md) for the expected output, the main theorems, and the scope of the model.
